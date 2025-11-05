@@ -1,0 +1,65 @@
+# PPO Baseline Configuration
+
+environment:
+  name: "Pendulum-v1"
+  max_episode_steps: 200
+  normalize_states: true
+  normalize_actions: true
+
+# PPO Network Architecture
+network:
+  # Actor (policy) network
+  actor_hidden_sizes: [256, 256]
+
+  # Critic (value) network
+  critic_hidden_sizes: [256, 256]
+
+  activation: "tanh"
+
+  # Action distribution
+  log_std_init: 0.0
+  log_std_min: -20
+  log_std_max: 2
+
+# PPO Algorithm Parameters
+ppo:
+  # Training
+  num_episodes: 200
+  steps_per_episode: 200
+  batch_size: 64
+  num_epochs: 10  # K epochs per update
+
+  # Learning rates
+  actor_lr: 0.0003
+  critic_lr: 0.001
+
+  # PPO specific
+  clip_epsilon: 0.2
+  gamma: 0.99  # Discount factor
+  gae_lambda: 0.95  # GAE lambda
+
+  # Value function
+  value_loss_coef: 0.5
+  entropy_coef: 0.01  # Entropy bonus for exploration
+  max_grad_norm: 0.5  # Gradient clipping
+
+  # Advantage normalization
+  normalize_advantage: true
+
+# Experience Collection
+experience:
+  buffer_size: 2048  # Number of steps before update
+  update_frequency: 2048
+
+# Evaluation
+evaluation:
+  eval_frequency: 10
+  eval_episodes: 10
+
+# Logging
+logging:
+  log_dir: "results/logs"
+  save_frequency: 20
+  tensorboard: true
+  save_videos: false
+  video_frequency: 50

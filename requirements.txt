@@ -1,0 +1,24 @@
+# Core Dependencies
+torch>=2.0.0
+numpy>=1.24.0
+gymnasium>=0.29.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+tensorboard>=2.13.0
+
+# Configuration
+pyyaml>=6.0
+
+# Jupyter Notebooks
+jupyter>=1.0.0
+ipython>=8.12.0
+
+# Utilities
+tqdm>=4.65.0
+scipy>=1.10.0
+
+# Optional: For rendering videos
+imageio>=2.31.0
+imageio-ffmpeg>=0.4.8

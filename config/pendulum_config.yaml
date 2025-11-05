@@ -1,0 +1,78 @@
+# Pendulum Environment Configuration
+
+environment:
+  name: "Pendulum-v1"
+  max_episode_steps: 200
+
+  # State and action normalization
+  normalize_states: true
+  normalize_actions: true
+
+  # State space: [cos(theta), sin(theta), theta_dot]
+  state_dim: 3
+  # Action space: torque in [-2, 2]
+  action_dim: 1
+  action_low: -2.0
+  action_high: 2.0
+
+# Dynamics Model Configuration
+dynamics_model:
+  hidden_sizes: [256, 256]
+  activation: "relu"
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 256
+
+  # Training
+  num_epochs: 100
+  early_stopping_patience: 10
+  train_val_split: 0.8
+
+  # Prediction type
+  predict_delta: true  # Predict state difference instead of absolute next state
+
+  # Data collection
+  initial_random_samples: 5000
+  collect_episodes: 50
+
+# CEM Planner Configuration
+cem_planner:
+  num_iterations: 5
+  num_samples: 500
+  num_elite: 50
+  planning_horizon: 10
+
+  # Action sampling
+  initial_std: 1.0
+  min_std: 0.1
+  alpha: 0.25  # Smoothing factor for updating mean/std
+
+  # Optimization
+  add_exploration_noise: true
+  exploration_noise_std: 0.1
+
+# Model-Based Agent Configuration
+model_based_agent:
+  max_episodes: 200
+  eval_frequency: 10
+  eval_episodes: 10
+
+  # Online learning
+  online_training: true
+  retrain_frequency: 1000  # Retrain dynamics model every N steps
+  buffer_size: 50000
+
+  # Exploration
+  random_exploration_episodes: 5
+
+  # Model uncertainty (optional - for future enhancement)
+  use_ensemble: false
+  ensemble_size: 5
+
+# Logging
+logging:
+  log_dir: "results/logs"
+  save_frequency: 20
+  tensorboard: true
+  save_videos: false
+  video_frequency: 50
